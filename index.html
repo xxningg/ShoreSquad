@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ShoreSquad - Rally your crew, track weather, and hit the next beach cleanup with our dope map app!">
+    <meta name="theme-color" content="#0077BE">
+    
+    <title>ShoreSquad - Beach Cleanup, Made Social</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Leaflet Map Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <header role="banner">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="navbar-container">
+                <div class="navbar-brand">
+                    <h1>🌊 ShoreSquad</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#map" class="nav-link">Find Cleanups</a></li>
+                    <li><a href="#crew" class="nav-link">My Crew</a></li>
+                    <li><a href="#weather" class="nav-link">Weather</a></li>
+                </ul>
+                <div class="hamburger" role="button" aria-label="Toggle menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero" role="main">
+        <div class="hero-content">
+            <h2>Rally Your Crew. Clean Our Beaches.</h2>
+            <p>Join the movement to protect our coastlines while connecting with eco-conscious friends.</p>
+            <button class="cta-button" aria-label="Find beach cleanups near you">Find Cleanups Near Me</button>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map" class="map-section">
+        <h2>Nearby Beach Cleanups</h2>
+        <div id="map-container" role="region" aria-label="Interactive map showing beach cleanups">
+            <div id="map"></div>
+        </div>
+        <div class="map-controls">
+            <button id="locate-btn" class="control-btn" aria-label="Center map on your location">
+                📍 My Location
+            </button>
+            <button id="refresh-btn" class="control-btn" aria-label="Refresh cleanup events">
+                🔄 Refresh
+            </button>
+        </div>
+    </section>
+
+    <!-- Weather Widget -->
+    <section id="weather" class="weather-section">
+        <h2>Coastal Weather</h2>
+        <div class="weather-container">
+            <div class="weather-card">
+                <h3>Current Conditions</h3>
+                <div id="weather-display" class="weather-info">
+                    <p>Loading weather data...</p>
+                </div>
+            </div>
+            <div class="weather-alerts">
+                <h3>Weather Alerts</h3>
+                <div id="alerts" aria-live="polite">
+                    <p>No active alerts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crew Section -->
+    <section id="crew" class="crew-section">
+        <h2>My ShoreSquad Crew</h2>
+        <div class="crew-controls">
+            <button id="create-crew-btn" class="action-button" aria-label="Create a new crew">
+                ➕ Create Crew
+            </button>
+            <button id="join-crew-btn" class="action-button" aria-label="Join an existing crew">
+                👥 Join Crew
+            </button>
+        </div>
+        <div id="crew-list" class="crew-list" role="region" aria-label="Your crews">
+            <p class="empty-state">No crews yet. Create or join one to get started!</p>
+        </div>
+    </section>
+
+    <!-- Impact Tracker -->
+    <section id="impact" class="impact-section">
+        <h2>Your Impact</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Cleanups Attended</h3>
+                <p class="stat-number" id="cleanups-count">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Crew Members</h3>
+                <p class="stat-number" id="crew-count">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Trash Collected (lbs)</h3>
+                <p class="stat-number" id="trash-count">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Carbon Offset (kg)</h3>
+                <p class="stat-number" id="carbon-count">0</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer role="contentinfo">
+        <div class="footer-content">
+            <p>&copy; 2025 ShoreSquad. Protecting our beaches, one cleanup at a time.</p>
+            <div class="footer-links">
+                <a href="#privacy" aria-label="Privacy Policy">Privacy</a>
+                <a href="#terms" aria-label="Terms of Service">Terms</a>
+                <a href="#contact" aria-label="Contact Us">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="crew-modal" class="modal" role="dialog" aria-labelledby="crew-modal-title" aria-hidden="true">
+        <div class="modal-content">
+            <span class="close" role="button" aria-label="Close modal">&times;</span>
+            <h3 id="crew-modal-title">Create a Crew</h3>
+            <form id="crew-form">
+                <input type="text" id="crew-name" placeholder="Crew Name" required aria-label="Crew name">
+                <textarea id="crew-description" placeholder="Crew Description" aria-label="Crew description"></textarea>
+                <button type="submit" class="submit-btn" aria-label="Create crew">Create Crew</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>

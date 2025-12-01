@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Live Server",
+      "type": "debugger-for-chrome",
+      "request": "attach",
+      "port": 9222,
+      "pathMapping": {
+        "/": "${workspaceRoot}/",
+        "/css": "${workspaceRoot}/css",
+        "/js": "${workspaceRoot}/js"
+      }
+    }
+  ]
+}
